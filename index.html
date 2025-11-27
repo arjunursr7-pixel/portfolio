@@ -1,0 +1,264 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun Urs R - Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #050505;
+      color: #e5e5e5;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #ddd;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00aaff;
+      text-shadow: 0 0 10px rgba(0,170,255,0.7);
+    }
+
+    /* Background Particles */
+    #particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      background: radial-gradient(circle at top, #111, #000);
+      animation: stars 10s linear infinite;
+    }
+
+    @keyframes stars {
+      from { background-position: 0 0; }
+      to { background-position: 2000px 2000px; }
+    }
+
+    /* HERO */
+    header {
+      padding: 140px 10% 70px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      line-height: 1.3;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 span {
+      color: #00aaff;
+      text-shadow: 0 0 15px rgba(0, 170, 255, 0.6);
+    }
+
+    .intro-text { max-width: 550px; }
+
+    /* 3D Rotating Image Frame */
+    .intro-img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #222, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: rotate3D 8s infinite linear;
+  border: 4px solid #00aaff;
+  box-shadow: 0 0 25px rgba(0, 170, 255, 0.4);
+  overflow: hidden; /* important */
+}
+
+.intro-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* makes the image perfect circle */
+}
+
+
+    @keyframes rotate3D {
+      from { transform: rotateY(0deg) rotateX(0deg); }
+      to { transform: rotateY(360deg) rotateX(360deg); }
+    }
+
+    /* Sections */
+    section { padding: 70px 10%; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #00aaff;
+      text-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
+      animation: fadeIn 1s ease;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      padding: 25px;
+      background: #111;
+      border-radius: 14px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.05);
+      text-align: center;
+      font-size: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 0 20px rgba(0, 170, 255, 0.4);
+      border-color: #00aaff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: #000;
+      font-size: 15px;
+      color: #777;
+      margin-top: 50px;
+      border-top: 1px solid #111;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .linkedin-btn {
+  color: #00aaff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #00aaff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  display: inline-block;
+  transition: 0.3s ease;
+  margin-top: 10px;
+}
+
+.linkedin-btn:hover {
+  box-shadow: 0 0 15px #00aaff;
+  transform: scale(1.05);
+  color: #fff;
+  border-color: #fff;
+}
+  </style>
+</head>
+<body>
+
+  <div id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div style="font-size: 20px; font-weight: 600; color: #00aaff;">Arjun Urs R</div>
+    <div>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="intro-text">
+      <h1>Hi, I'm <span>Arjun Urs R</span></h1>
+      <p>
+        A creative Frontend Developer crafting elegant digital experiences.
+        Skilled in Python, Java, and modern Web Development, I build interfaces that are smooth,
+        interactive, and visually striking.
+      </p>
+    </div>
+    <div class="intro-img">
+  <img src="arjun-image.jpg" alt="Arjun Urs R">
+</div>
+
+  </header>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid">
+      <div class="card">Python</div>
+      <div class="card">Java</div>
+      <div class="card">Web Development</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>AI-Powered Resume Screening</h3>
+        <p>
+          An intelligent resume filtering system using AI to extract skills and match candidate profiles.
+        </p>
+        <p><strong>Role:</strong> Frontend Developer</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div style="text-align: center; font-size: 20px;">BE in Computer Science — 3rd Year (In Progress)</div>
+  </section>
+
+  <!-- Footer -->
+   <footer id="contact" style="text-align:center; padding:40px; background:#000; font-size:15px; color:#777; margin-top:50px; border-top:1px solid #111;">
+
+  Contact: 
+  <a href="mailto:arjunursr7@gmail.com" style="color:#00aaff; text-decoration:none;">arjunursr7@gmail.com</a> · 
+  7483522779
+  <br><br>
+
+  <!-- LINKEDIN BUTTON -->
+  <a 
+    href="https://www.linkedin.com/in/arjun-urs-bb1388290?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
+    target="_blank"
+    class="linkedin-btn"
+  >
+    🌐 View My LinkedIn Profile
+  </a>
+
+</footer>
+</body>
+</html>
